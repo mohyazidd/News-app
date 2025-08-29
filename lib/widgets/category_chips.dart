@@ -3,61 +3,41 @@ import 'package:get/get.dart';
 import '../controllers/news_controller.dart';
 
 class CategoryChips extends StatelessWidget {
-  final NewsController controller = Get.find<NewsController>();
+  final NewsController controller = Get.put(NewsController());
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 60,
-      child: Obx(
-        () => ListView.builder(
-          scrollDirection: Axis.horizontal,
-          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          itemCount: controller.categories.length,
-          itemBuilder: (context, index) {
-            final category = controller.categories[index];
+    return Obx(() {
+      return SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        padding: EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+        child: Row(
+          children: controller.categories.map((category) {
             final isSelected =
                 controller.selectedCategory.value == category.name;
 
             return Padding(
-              padding: EdgeInsets.only(right: 8),
-              child: FilterChip(
-                selected: isSelected,
-                label: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      category.icon,
-                      size: 16,
-                      color: isSelected ? Colors.white : Colors.grey[600],
-                    ),
-                    SizedBox(width: 4),
-                    Text(
-                      category.displayName,
-                      style: TextStyle(
-                        color: isSelected ? Colors.white : Colors.grey[600],
-                        fontWeight: isSelected
-                            ? FontWeight.w600
-                            : FontWeight.normal,
-                      ),
-                    ),
-                  ],
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              child: ChoiceChip(
+                label: Text(
+                  category.name,
+                  style: TextStyle(
+                    color: isSelected ? Colors.white : Colors.black,
+                  ),
                 ),
+                selected: isSelected,
+                selectedColor: Colors.blue, 
+                backgroundColor: Colors.grey[200],
                 onSelected: (selected) {
                   if (selected) {
-                    controller.fetchNewsByCategory(category.name);
+                    controller.selectCategory(category.name);
                   }
                 },
-                backgroundColor: Colors.grey[200],
-                selectedColor: Colors.blue[600],
-                checkmarkColor: Colors.white,
-                elevation: isSelected ? 3 : 1,
-                pressElevation: 2,
               ),
             );
-          },
+          }).toList(),
         ),
-      ),
-    );
+      );
+    });
   }
 }

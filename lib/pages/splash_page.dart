@@ -60,7 +60,7 @@ class _SplashPageState extends State<SplashPage>
               ),
               SizedBox(height: 10),
               Text(
-                'Berita Terkini untuk Anda',
+                'Stay updated with the latest news',
                 style: TextStyle(fontSize: 16, color: Colors.white70),
               ),
             ],

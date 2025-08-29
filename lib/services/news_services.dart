@@ -5,7 +5,7 @@ import '../models/article.dart';
 
 class NewsService {
   // Ganti dengan API Key Anda dari newsapi.org
-  static const String apiKey = '554e0c2d61484768b556cd9376f0c040';
+  static const String apiKey = '506914fd08fd40748368c89605ffbf13';
   static const String baseUrl = 'https://newsapi.org/v2';
 
   // Proxy URL untuk web (opsional - jika Anda membuat backend proxy)

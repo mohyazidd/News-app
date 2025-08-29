@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import '../controllers/news_controller.dart';
 import '../controllers/theme_controller.dart';
 import '../widgets/news_card.dart';
@@ -7,25 +8,79 @@ import '../widgets/category_chips.dart';
 import 'search_page.dart';
 import 'favorites_page.dart';
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
+  @override
+  _HomePageState createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
   final NewsController newsController = Get.put(NewsController());
   final ThemeController themeController = Get.find<ThemeController>();
+  final ScrollController _scrollController = ScrollController();
+
+  @override
+  void dispose() {
+    _scrollController.dispose(); 
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Berita Terkini'),
+        elevation: 0,
+        backgroundColor: Colors.transparent,
+        automaticallyImplyLeading: false,
+        centerTitle: true,
+        title: GestureDetector(
+          onTap: () {
+            if (_scrollController.hasClients) {
+              _scrollController.animateTo(
+                0,
+                duration: Duration(milliseconds: 500),
+                curve: Curves.easeOut,
+              );
+            }
+          },
+          child: Container(
+            padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [Colors.blue.shade600, Colors.blue.shade400],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              borderRadius: BorderRadius.circular(20),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black26,
+                  blurRadius: 8,
+                  offset: Offset(0, 3),
+                ),
+              ],
+            ),
+            child: Text(
+              'Breaking News',
+              style: GoogleFonts.poppins(
+                fontSize: 12,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+                letterSpacing: 1.2,
+              ),
+            ),
+          ),
+        ),
         actions: [
           IconButton(
-            icon: Icon(Icons.search),
+            icon: Icon(Icons.search, color: Colors.blue.shade600),
             onPressed: () => Get.to(() => SearchPage()),
           ),
           IconButton(
-            icon: Icon(Icons.favorite),
+            icon: Icon(Icons.favorite, color: Colors.blue.shade600),
             onPressed: () => Get.to(() => FavoritesPage()),
           ),
           PopupMenuButton<String>(
+            icon: Icon(Icons.more_vert, color: Colors.blue.shade600),
             onSelected: (value) {
               if (value == 'theme') {
                 themeController.toggleTheme();
@@ -40,12 +95,14 @@ class HomePage extends StatelessWidget {
                       themeController.isDarkMode.value
                           ? Icons.light_mode
                           : Icons.dark_mode,
+                      color: Colors.blue.shade600,
                     ),
                     SizedBox(width: 8),
                     Text(
                       themeController.isDarkMode.value
-                          ? 'Mode Terang'
-                          : 'Mode Gelap',
+                          ? 'Bright Mode'
+                          : 'Dark Mode',
+                      style: GoogleFonts.poppins(),
                     ),
                   ],
                 ),
@@ -56,9 +113,7 @@ class HomePage extends StatelessWidget {
       ),
       body: Column(
         children: [
-          // Category chips
           CategoryChips(),
-          // News list
           Expanded(
             child: Obx(() {
               if (newsController.isLoading.value) {
@@ -68,7 +123,7 @@ class HomePage extends StatelessWidget {
                     children: [
                       CircularProgressIndicator(),
                       SizedBox(height: 16),
-                      Text('Memuat berita...'),
+                      Text('Loading news...', style: GoogleFonts.poppins()),
                     ],
                   ),
                 );
@@ -86,12 +141,15 @@ class HomePage extends StatelessWidget {
                         Text(
                           newsController.errorMessage.value,
                           textAlign: TextAlign.center,
-                          style: TextStyle(fontSize: 16),
+                          style: GoogleFonts.poppins(fontSize: 16),
                         ),
                         SizedBox(height: 16),
                         ElevatedButton(
                           onPressed: () => newsController.refreshNews(),
-                          child: Text('Coba Lagi'),
+                          child: Text(
+                            'Try Again',
+                            style: GoogleFonts.poppins(),
+                          ),
                         ),
                       ],
                     ),
@@ -111,8 +169,8 @@ class HomePage extends StatelessWidget {
                       ),
                       SizedBox(height: 16),
                       Text(
-                        'Tidak ada berita tersedia',
-                        style: TextStyle(fontSize: 16),
+                        'No news available',
+                        style: GoogleFonts.poppins(fontSize: 16),
                       ),
                     ],
                   ),
@@ -124,6 +182,7 @@ class HomePage extends StatelessWidget {
                   newsController.refreshNews();
                 },
                 child: ListView.builder(
+                  controller: _scrollController,
                   padding: EdgeInsets.all(8),
                   itemCount: newsController.articles.length,
                   itemBuilder: (context, index) {

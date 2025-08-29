@@ -9,8 +9,12 @@ class NewsController extends GetxController {
   var articles = <Article>[].obs;
   var favoriteArticles = <Article>[].obs;
   var errorMessage = ''.obs;
+
+  // Category
   var selectedCategory = 'general'.obs;
   var categories = <NewsCategory>[].obs;
+
+  // Search
   var searchQuery = ''.obs;
   var isSearching = false.obs;
 
@@ -25,13 +29,17 @@ class NewsController extends GetxController {
     categories.value = NewsCategory.getAllCategories();
   }
 
-  // Fetch top headlines - menggunakan endpoint yang lebih stabil
+  // Pilih kategori
+  void selectCategory(String category) {
+    selectedCategory.value = category;
+    fetchNewsByCategory(category);
+  }
+
   Future<void> fetchTopHeadlines() async {
     try {
       isLoading(true);
       errorMessage('');
 
-      // Coba dulu dengan top headlines US, kalau gagal pakai Indonesian news
       List<Article> result;
       try {
         result = await NewsService.getTopHeadlines(country: 'us');
@@ -43,11 +51,11 @@ class NewsController extends GetxController {
       articles.assignAll(result);
 
       if (result.isEmpty) {
-        errorMessage('Tidak ada berita tersedia saat ini');
+        errorMessage('No news is available at this time.');
       }
     } catch (e) {
       errorMessage(
-        'Gagal memuat berita: ${e.toString().replaceAll('Exception: ', '')}',
+        'Failed to load news: ${e.toString().replaceAll('Exception: ', '')}',
       );
       print('Error: $e');
     } finally {
@@ -55,19 +63,19 @@ class NewsController extends GetxController {
     }
   }
 
-  // Fetch news by category - dengan fallback
   Future<void> fetchNewsByCategory(String category) async {
+    selectedCategory.value = category;
+
     try {
       isLoading(true);
       errorMessage('');
-      selectedCategory(category);
 
       List<Article> result;
       try {
         result = await NewsService.getNewsByCategory(category);
       } catch (e) {
         print('Category news failed, trying search: $e');
-        // Fallback to search dengan kata kunci kategori
+        // fallback ke search dengan kata kunci
         String searchTerm = _getCategorySearchTerm(category);
         result = await NewsService.searchNews(searchTerm);
       }
@@ -75,11 +83,11 @@ class NewsController extends GetxController {
       articles.assignAll(result);
 
       if (result.isEmpty) {
-        errorMessage('Tidak ada berita untuk kategori $category');
+        errorMessage('No news for this category $category');
       }
     } catch (e) {
       errorMessage(
-        'Gagal memuat berita kategori: ${e.toString().replaceAll('Exception: ', '')}',
+        'Failed to load category news: ${e.toString().replaceAll('Exception: ', '')}',
       );
       print('Error: $e');
     } finally {
@@ -87,7 +95,7 @@ class NewsController extends GetxController {
     }
   }
 
-  // Helper untuk convert category ke search term
+  // Helper konversi kategori ke search term
   String _getCategorySearchTerm(String category) {
     switch (category) {
       case 'business':
@@ -123,11 +131,11 @@ class NewsController extends GetxController {
       articles.assignAll(result);
 
       if (result.isEmpty) {
-        errorMessage('Tidak ada hasil untuk pencarian "$query"');
+        errorMessage('No results found for your search "$query"');
       }
     } catch (e) {
       errorMessage(
-        'Gagal mencari berita: ${e.toString().replaceAll('Exception: ', '')}',
+        'Failed to find news: ${e.toString().replaceAll('Exception: ', '')}',
       );
       print('Error: $e');
     } finally {
@@ -135,13 +143,12 @@ class NewsController extends GetxController {
     }
   }
 
-  // Toggle favorite
   void toggleFavorite(Article article) {
     if (isFavorite(article)) {
       favoriteArticles.removeWhere((item) => item.url == article.url);
       Get.snackbar(
         'Favorit',
-        'Dihapus dari favorit',
+        'Removed from favorites',
         snackPosition: SnackPosition.BOTTOM,
         duration: Duration(seconds: 2),
       );
@@ -149,14 +156,13 @@ class NewsController extends GetxController {
       favoriteArticles.add(article);
       Get.snackbar(
         'Favorit',
-        'Ditambahkan ke favorit',
+        'Added to favorites',
         snackPosition: SnackPosition.BOTTOM,
         duration: Duration(seconds: 2),
       );
     }
   }
 
-  // Check if article is favorite
   bool isFavorite(Article article) {
     return favoriteArticles.any((item) => item.url == article.url);
   }

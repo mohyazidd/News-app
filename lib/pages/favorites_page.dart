@@ -10,12 +10,12 @@ class FavoritesPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Berita Favorit'),
+        title: Text('Favorite News'),
         actions: [
           Obx(
             () => controller.favoriteArticles.isNotEmpty
                 ? IconButton(
-                    icon: Icon(Icons.clear_all),
+                    icon: Icon(Icons.delete),
                     onPressed: () => _showClearAllDialog(),
                   )
                 : Container(),
@@ -31,12 +31,12 @@ class FavoritesPage extends StatelessWidget {
                 Icon(Icons.favorite_border, size: 64, color: Colors.grey),
                 SizedBox(height: 16),
                 Text(
-                  'Belum ada berita favorit',
+                  'No favorite news yet',
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
                 ),
                 SizedBox(height: 8),
                 Text(
-                  'Tambahkan berita ke favorit dengan menekan ikon hati',
+                  'Add news to favorites by pressing the heart icon',
                   style: TextStyle(fontSize: 14, color: Colors.grey[600]),
                   textAlign: TextAlign.center,
                 ),
@@ -62,23 +62,23 @@ class FavoritesPage extends StatelessWidget {
   void _showClearAllDialog() {
     Get.dialog(
       AlertDialog(
-        title: Text('Hapus Semua Favorit'),
+        title: Text('Delete All Favorites'),
         content: Text(
-          'Apakah Anda yakin ingin menghapus semua berita favorit?',
+          'Are you sure you want to delete all your favorite news items??',
         ),
         actions: [
-          TextButton(onPressed: () => Get.back(), child: Text('Batal')),
+          TextButton(onPressed: () => Get.back(), child: Text('Cancel')),
           TextButton(
             onPressed: () {
               controller.favoriteArticles.clear();
               Get.back();
               Get.snackbar(
-                'Favorit',
-                'Semua favorit telah dihapus',
+                'Favorite',
+                'All favorites have been deleted',
                 snackPosition: SnackPosition.BOTTOM,
               );
             },
-            child: Text('Hapus', style: TextStyle(color: Colors.red)),
+            child: Text('Deleted', style: TextStyle(color: Colors.red)),
           ),
         ],
       ),

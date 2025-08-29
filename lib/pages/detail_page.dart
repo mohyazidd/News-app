@@ -14,7 +14,7 @@ class DetailPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Detail Berita'),
+        title: Text('News Details'),
         actions: [
           Obx(
             () => IconButton(
@@ -79,7 +79,6 @@ class DetailPage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Title
                   Text(
                     article.title,
                     style: TextStyle(
@@ -90,7 +89,6 @@ class DetailPage extends StatelessWidget {
                   ),
                   SizedBox(height: 12),
 
-                  // Meta info
                   Row(
                     children: [
                       Icon(Icons.source, size: 16, color: Colors.grey[600]),
@@ -120,7 +118,7 @@ class DetailPage extends StatelessWidget {
                           Icon(Icons.person, size: 16, color: Colors.grey[600]),
                           SizedBox(width: 4),
                           Text(
-                            'Oleh: ${article.author}',
+                            'By: ${article.author}',
                             style: TextStyle(
                               fontSize: 14,
                               color: Colors.grey[600],
@@ -142,14 +140,13 @@ class DetailPage extends StatelessWidget {
 
                   SizedBox(height: 16),
 
-                  // Content (if available)
                   if (article.content.isNotEmpty &&
                       article.content != article.description)
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Konten:',
+                          'Content:',
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.w600,
@@ -164,13 +161,12 @@ class DetailPage extends StatelessWidget {
                       ],
                     ),
 
-                  // Read more button
                   Container(
                     width: double.infinity,
                     child: ElevatedButton.icon(
                       onPressed: () => _launchURL(article.url),
                       icon: Icon(Icons.open_in_browser),
-                      label: Text('Baca Selengkapnya'),
+                      label: Text('Read Full Article'),
                       style: ElevatedButton.styleFrom(
                         padding: EdgeInsets.symmetric(vertical: 16),
                       ),
@@ -216,7 +212,7 @@ class DetailPage extends StatelessWidget {
       } else {
         Get.snackbar(
           'Error',
-          'Tidak dapat membuka link',
+          'Could not open the article URL',
           snackPosition: SnackPosition.BOTTOM,
         );
       }
@@ -224,10 +220,9 @@ class DetailPage extends StatelessWidget {
   }
 
   void _shareArticle() {
-    // In a real app, you would use share_plus package
     Get.snackbar(
-      'Berbagi',
-      'Fitur berbagi akan segera tersedia',
+      'Share',
+      'Sharing feature is not implemented yet.',
       snackPosition: SnackPosition.BOTTOM,
     );
   }

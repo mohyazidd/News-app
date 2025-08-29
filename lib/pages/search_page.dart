@@ -14,7 +14,7 @@ class SearchPage extends StatelessWidget {
         title: TextField(
           controller: searchController,
           decoration: InputDecoration(
-            hintText: 'Cari berita...',
+            hintText: 'Search news...',
             border: InputBorder.none,
             hintStyle: TextStyle(color: Colors.white70),
           ),
@@ -51,7 +51,7 @@ class SearchPage extends StatelessWidget {
               children: [
                 CircularProgressIndicator(),
                 SizedBox(height: 16),
-                Text('Mencari berita...'),
+                Text('Searching for news...'),
               ],
             ),
           );
@@ -65,7 +65,7 @@ class SearchPage extends StatelessWidget {
                 Icon(Icons.search, size: 64, color: Colors.grey),
                 SizedBox(height: 16),
                 Text(
-                  'Masukkan kata kunci untuk mencari berita',
+                  'Enter keywords to search for news',
                   style: TextStyle(fontSize: 16),
                   textAlign: TextAlign.center,
                 ),
